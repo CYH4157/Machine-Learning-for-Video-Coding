@@ -95,3 +95,44 @@ POC   84 LId:  0 TId: 0 ( TRAIL, B-SLICE, QP 44 )      37056 bits [Y 25.7193 dB 
 POC   85 LId:  0 TId: 0 ( TRAIL, B-SLICE, QP 46 )       5400 bits [Y 24.7813 dB    U 36.5425 dB    V 39.2108 dB] [ET    21 ] [L0 84 80 72 64] [L1 84c 82 80 56]
 POC   86 LId:  0 TId: 0 ( TRAIL, B-SLICE, QP 44 )      45024 bits [Y 25.1386 dB    U 36.5205 dB    V 39.1588 dB] [ET    52 ] [L0 85 80 72 64] [L1 85c 84 80 56]
 POC   87 LId:  0 TId: 0 ( TRAIL, B-SLICE, QP 46 )       7616 bits [Y 24.0314 dB    U 36.4976 dB    V 39.0989 dB] [ET    23 ] [L0 86 80 72 64] [L1 86c 84 80 56]
+POC   88 LId:  0 TId: 0 ( TRAIL, B-SLICE, QP 38 )     245928 bits [Y 27.3829 dB    U 36.5075 dB    V 39.0778 dB] [ET   149 ] [L0 87 80 72 64] [L1 87c 86 84 56]
+POC   89 LId:  0 TId: 0 ( TRAIL, B-SLICE, QP 46 )       3992 bits [Y 25.3684 dB    U 36.4887 dB    V 39.0698 dB] [ET    17 ] [L0 88 80 72 64] [L1 88c 86 84 56]
+POC   90 LId:  0 TId: 0 ( TRAIL, B-SLICE, QP 44 )      33616 bits [Y 25.1966 dB    U 36.4735 dB    V 39.0600 dB] [ET    40 ] [L0 89 88 80 72] [L1 89c 88 86 64]
+POC   91 LId:  0 TId: 0 ( TRAIL, B-SLICE, QP 46 )       9544 bits [Y 24.2157 dB    U 36.4081 dB    V 39.0224 dB] [ET    25 ] [L0 90 88 80 72] [L1 90c 88 86 64]
+POC   92 LId:  0 TId: 0 ( TRAIL, B-SLICE, QP 44 )      47288 bits [Y 24.7093 dB    U 36.4007 dB    V 39.0206 dB] [ET    48 ] [L0 91 88 80 72] [L1 91c 90 88 64]
+POC   93 LId:  0 TId: 0 ( TRAIL, B-SLICE, QP 46 )       7568 bits [Y 24.0922 dB    U 36.3511 dB    V 39.0231 dB] [ET    21 ] [L0 92 88 80 72] [L1 92c 90 88 64]
+POC   94 LId:  0 TId: 0 ( TRAIL, B-SLICE, QP 44 )      45800 bits [Y 24.6935 dB    U 36.3839 dB    V 39.0044 dB] [ET    50 ] [L0 93 88 80 72] [L1 93c 92 88 64]
+POC   95 LId:  0 TId: 0 ( TRAIL, B-SLICE, QP 46 )       6712 bits [Y 24.1361 dB    U 36.4195 dB    V 39.0322 dB] [ET    22 ] [L0 94 88 80 72] [L1 94c 92 88 64]
+POC   96 LId:  0 TId: 0 ( TRAIL, B-SLICE, QP 38 )     223728 bits [Y 27.6370 dB    U 36.5129 dB    V 39.0989 dB] [ET   137 ] [L0 95 88 80 72] [L1 95c 94 92 64]
+POC   97 LId:  0 TId: 0 ( TRAIL, B-SLICE, QP 46 )       3592 bits [Y 25.9230 dB    U 36.5048 dB    V 39.1349 dB] [ET    17 ] [L0 96 88 80 72] [L1 96c 94 92 64]
+POC   98 LId:  0 TId: 0 ( TRAIL, B-SLICE, QP 44 )      31096 bits [Y 25.8286 dB    U 36.4666 dB    V 39.1090 dB] [ET    39 ] [L0 97 96 88 80] [L1 97c 96 94 72]
+POC   99 LId:  0 TId: 0 ( TRAIL, B-SLICE, QP 46 )       8240 bits [Y 24.9630 dB    U 36.4568 dB    V 39.0764 dB] [ET    21 ] [L0 98 96 88 80] [L1 98c 96 94 72]
+POC  100 LId:  0 TId: 0 ( TRAIL, B-SLICE, QP 44 )      42928 bits [Y 25.6226 dB    U 36.4617 dB    V 39.1122 dB] [ET    49 ] [L0 99 96 88 80] [L1 99c 98 96 72]
+POC  101 LId:  0 TId: 0 ( TRAIL, B-SLICE, QP 46 )       8048 bits [Y 24.7232 dB    U 36.4653 dB    V 39.0679 dB] [ET    24 ] [L0 100 96 88 80] [L1 100c 98 96 72]
+POC  102 LId:  0 TId: 0 ( TRAIL, B-SLICE, QP 44 )      41632 bits [Y 25.5132 dB    U 36.4607 dB    V 39.0892 dB] [ET    49 ] [L0 101 96 88 80] [L1 101c 100 96 72]
+POC  103 LId:  0 TId: 0 ( TRAIL, B-SLICE, QP 46 )       6504 bits [Y 24.9131 dB    U 36.4314 dB    V 39.1296 dB] [ET    22 ] [L0 102 96 88 80] [L1 102c 100 96 72]
+POC  104 LId:  0 TId: 0 ( TRAIL, B-SLICE, QP 38 )     200080 bits [Y 28.2767 dB    U 36.5104 dB    V 39.1301 dB] [ET   126 ] [L0 103 96 88 80] [L1 103c 102 100 72]
+POC  105 LId:  0 TId: 0 ( TRAIL, B-SLICE, QP 46 )       2736 bits [Y 26.4140 dB    U 36.5695 dB    V 39.1790 dB] [ET    15 ] [L0 104 96 88 80] [L1 104c 102 100 72]
+POC  106 LId:  0 TId: 0 ( TRAIL, B-SLICE, QP 44 )      25784 bits [Y 26.3127 dB    U 36.5198 dB    V 39.1000 dB] [ET    38 ] [L0 105 104 96 88] [L1 105c 104 102 80]
+POC  107 LId:  0 TId: 0 ( TRAIL, B-SLICE, QP 46 )       7304 bits [Y 25.6168 dB    U 36.5649 dB    V 39.1754 dB] [ET    23 ] [L0 106 104 96 88] [L1 106c 104 102 80]
+POC  108 LId:  0 TId: 0 ( TRAIL, B-SLICE, QP 44 )      36696 bits [Y 26.1455 dB    U 36.5479 dB    V 39.1491 dB] [ET    48 ] [L0 107 104 96 88] [L1 107c 106 104 80]
+POC  109 LId:  0 TId: 0 ( TRAIL, B-SLICE, QP 46 )       5400 bits [Y 25.4211 dB    U 36.5505 dB    V 39.1754 dB] [ET    18 ] [L0 108 104 96 88] [L1 108c 106 104 80]
+POC  110 LId:  0 TId: 0 ( TRAIL, B-SLICE, QP 44 )      39464 bits [Y 25.8826 dB    U 36.4883 dB    V 39.1554 dB] [ET    48 ] [L0 109 104 96 88] [L1 109c 108 104 80]
+POC  111 LId:  0 TId: 0 ( TRAIL, B-SLICE, QP 46 )       4936 bits [Y 25.2864 dB    U 36.5069 dB    V 39.1534 dB] [ET    19 ] [L0 110 104 96 88] [L1 110c 108 104 80]
+POC  112 LId:  0 TId: 0 ( TRAIL, B-SLICE, QP 38 )     174272 bits [Y 28.8672 dB    U 36.6601 dB    V 39.2369 dB] [ET   118 ] [L0 111 104 96 88] [L1 111c 110 108 80]
+POC  113 LId:  0 TId: 0 ( TRAIL, B-SLICE, QP 46 )       2920 bits [Y 26.9271 dB    U 36.6282 dB    V 39.2647 dB] [ET    17 ] [L0 112 104 96 88] [L1 112c 110 108 80]
+POC  114 LId:  0 TId: 0 ( TRAIL, B-SLICE, QP 44 )      24784 bits [Y 26.6102 dB    U 36.6192 dB    V 39.2489 dB] [ET    39 ] [L0 113 112 104 96] [L1 113c 112 110 88]
+POC  115 LId:  0 TId: 0 ( TRAIL, B-SLICE, QP 46 )       6200 bits [Y 25.7872 dB    U 36.5813 dB    V 39.2329 dB] [ET    21 ] [L0 114 112 104 96] [L1 114c 112 110 88]
+POC  116 LId:  0 TId: 0 ( TRAIL, B-SLICE, QP 44 )      32952 bits [Y 26.5255 dB    U 36.6115 dB    V 39.3100 dB] [ET    45 ] [L0 115 112 104 96] [L1 115c 114 112 88]
+POC  117 LId:  0 TId: 0 ( TRAIL, B-SLICE, QP 46 )       4400 bits [Y 25.7304 dB    U 36.5770 dB    V 39.2812 dB] [ET    16 ] [L0 116 112 104 96] [L1 116c 114 112 88]
+POC  118 LId:  0 TId: 0 ( TRAIL, B-SLICE, QP 44 )      37704 bits [Y 26.1990 dB    U 36.5302 dB    V 39.2342 dB] [ET    48 ] [L0 117 112 104 96] [L1 117c 116 112 88]
+POC  119 LId:  0 TId: 0 ( TRAIL, B-SLICE, QP 46 )       4832 bits [Y 25.4682 dB    U 36.5163 dB    V 39.2254 dB] [ET    19 ] [L0 118 112 104 96] [L1 118c 116 112 88]
+
+Memory Usage: VmPeak= 697920 KB ( 0.7 GiB ),  VmHWM= 517904 KB ( 0.5 GiB )
+
+LayerId  0
+	Total Frames |  Bitrate      Y-PSNR   U-PSNR   V-PSNR   YUV-PSNR 
+	120          a  2302.2533    25.9134  36.6196  39.1992  27.4014  
+
+ finished @ Tue Dec  8 00:13:59 2026
+ Total Time:     5115.187 sec. [user]     5116.396 sec. [elapsed]

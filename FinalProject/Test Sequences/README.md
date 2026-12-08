@@ -31,10 +31,8 @@ ffplay -f rawvideo -pixel_format yuv420p -video_size 1280x720 -framerate 50 Test
 ffplay -f rawvideo -pixel_format yuv420p -video_size 1280x720 -framerate 60 TestSeq3.yuv
 ```
 
-如需從原始來源重建，製作程式及環境檔位於上一層 A1；在 A1 目錄執行：
+如需從原始來源（Xiph Y4M）重建，在 repo 根目錄執行下列指令，再用上面的 `sha256sum -c` 確認結果和助教的檔案完全一致：
 
 ```bash
-python prepare_a1.py --source-dir sources --output-dir "Test Sequences" --no-previews
+python code/fetch_testseqs.py "FinalProject/Test Sequences/metadata.csv" <輸出資料夾>
 ```
-
-原始影片與既有 A1_dataset 保留於 A1 目錄，未納入本交付資料夾。

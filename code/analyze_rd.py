@@ -1,6 +1,10 @@
 """RD curves + BD-rate (PCHIP) for EHVC vs HEVC (HM) and VVC (VTM).
 
     python analyze_rd.py --anchors anchors.csv --test ehvc.csv --out_dir figs
+    python analyze_rd.py --anchors anchors.csv --test fm8.csv --test_codec DCVC-FM --out_dir figs_fm8
+
+--test_codec picks the codec column of the test csv; it also names the curve in the
+plots and tables (EHVC is drawn as "Selected (EHVC)").
 
 anchors.csv : codec,seq,point,kbps,ypsnr   (codec = HEVC / VVC; QP22/27/32 from
               the TAs entered by hand, QP37 appended by run_anchor_qp37.py)
@@ -59,7 +63,7 @@ def bd_rate_pchip(r_a, p_a, r_t, p_t):
     return (10 ** avg - 1) * 100, hi - lo, frac
 
 
-def plot_seq(seq, curves, out_dir):
+def plot_seq(seq, curves, out_dir, name="EHVC"):
     fig, ax = plt.subplots(figsize=(6.4, 4.8))
     for codec in ["EHVC", "HEVC", "VVC"]:
         if codec not in curves:
@@ -73,7 +77,7 @@ def plot_seq(seq, curves, out_dir):
             ax.plot(xs, PchipInterpolator(r, p)(xs), color=st["color"], ls=st["ls"])
         ax.plot(r, p, color=st["color"], marker=st["marker"], ls="none")
         ax.plot([], [], color=st["color"], marker=st["marker"], ls=st["ls"],
-                label="Selected (EHVC)" if codec == "EHVC" else codec)
+                label=(f"Selected ({name})" if name == "EHVC" else name) if codec == "EHVC" else codec)
     ax.set_xlabel("Bitrate (kbps)")
     ax.set_ylabel("Y-PSNR (dB)")
     ax.set_title(f"RD Curve Comparison - {seq}")
@@ -109,7 +113,7 @@ def main():
             print(f"  {c:5s}: " + ", ".join(f"({r:.1f} kbps, {p:.2f} dB)" for r, p in pts))
             if len(pts) != 4:
                 print(f"  ! {c} has {len(pts)} points (expected 4)")
-        print("  ->", plot_seq(seq, curves, a.out_dir))
+        print("  ->", plot_seq(seq, curves, a.out_dir, a.test_codec))
         if "EHVC" not in curves:
             continue
         rt, pt = zip(*curves["EHVC"])
@@ -126,9 +130,9 @@ def main():
                 except Exception as e:  # e.g. too little overlap
                     ref = f"err: {e}"
             warn = " (WARNING: overlap < 50%, BD-rate unreliable)" if frac < 0.5 else ""
-            print(f"  BD-rate EHVC vs {anchor}: {val:+.2f}%  overlap {ov:.2f} dB "
+            print(f"  BD-rate {a.test_codec} vs {anchor}: {val:+.2f}%  overlap {ov:.2f} dB "
                   f"({frac*100:.0f}%){warn}" + (f"  [bjontegaard: {ref}]" if ref != "" else ""))
-            rows.append(dict(seq=seq, comparison=f"EHVC vs. {anchor}", bd_rate=f"{val:+.2f}%",
+            rows.append(dict(seq=seq, comparison=f"{a.test_codec} vs. {anchor}", bd_rate=f"{val:+.2f}%",
                              overlap_db=f"{ov:.2f}", bjontegaard=ref))
 
     if rows:

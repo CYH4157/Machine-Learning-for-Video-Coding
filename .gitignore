@@ -11,3 +11,8 @@ __pycache__/
 *.pyc
 desktop.ini
 .dropbox
+# internal team notes (names, student IDs)
+code/HANDOFF.md
+# personal reports and slides are submitted separately
+individual_reports/
+*.pptx
