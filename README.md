@@ -64,7 +64,7 @@ EHVC 用 q index 0–63 時是在第 0 和第 3 個 q_scale 之間做對數內�
 
 ### 觀察
 
-- TestSeq3（FourPeople，視訊會議類）贏 HEVC 23.9%，輸 VVC 9.0%。論文中 FourPeople 相對 VTM 是 +2.32%，方向一致。
+- TestSeq3（FourPeople，視訊會議類）贏 HEVC 23.9%，輸 VVC 9.0%。論文 Table 4 中 HEVC Class E（FourPeople、Johnny、KristenAndSara 三支視訊會議序列的平均）相對 VTM 是 +2.32%，同樣是輸 VVC，方向一致。
 - TestSeq1（Mobcal）和 TestSeq2（ParkRun）大幅落後：這兩支都不在論文的測試集裡，而且都是細紋理、高頻內容。
 - 論文以 RGB PSNR 評估，我們依作業規定只算 Y-PSNR，這也會讓數字和論文不同。
 - 在官方權重裡，EHVC 的 layer-wise q scale 幾乎都是 1.0，實際上沒有作用。

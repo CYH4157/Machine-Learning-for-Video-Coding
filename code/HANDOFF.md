@@ -1,6 +1,16 @@
 # HANDOFF — EHVC final project (updated 2026-12-08)
 
 Deadline 12/13 23:50. Category B (fully learned). Presentation 70% / reproducibility 20% / report 10%.
+Group 23: 315552049 陳旻濠, 314553030 沈靖棠, 413551007 江衍涵, 413551002 塗晨睿.
+
+## Update 2026-12-08 (third session) — slides
+- **Slides done** (9 min, 12 main slides + appendices A–C, speaker notes ≈ 8:30 total). They are in the local Dropbox project folder, not in this repo:
+  `EHVC_final_presentation.pptx` (Chinese) and `EHVC_final_presentation_EN.pptx` (English slides, Chinese speaker notes).
+- **Slide figures** are on the server in `~/ehvc/slides_fig/`: `fig10_rd_overlap.png`, `fig11a_reset_interval_bd.png`, `fig11b_seq3_perframe.png`;
+  paper crops in `slides_fig/paper/` (pdftoppm, 300 dpi). Script: `~/ehvc/code/slide_figs.py` (run with `~/venvs/bdcheck/bin/python`). The user asked not to add it to the repo for now.
+- **Paper numbers used on the slides** (EHVC, arXiv 2509.04118): Table 6 ablation −10.47 / −12.74 / −13.09 / −13.49%; Table 4 (IP −1) average −17.04%; Table 3 (IP 32) −17.14%;
+  1311 kMACs/pixel vs DCVC-FM 1125; 0.93 / 0.84 s per frame (enc / dec) vs 0.91 / 0.81 s.
+- **Correction:** the paper's +2.32% vs VTM is the HEVC Class E average (FourPeople, Johnny, KristenAndSara), not FourPeople alone. Fixed here and in README.md.
 
 ## Update 2026-12-08 (second session) — read this first
 - **Rules check (FinalProject.pdf p.7, 12, 15):** Category B means running *the selected paper's method* (EHVC) at 4 bitrates and comparing with HEVC/VVC.
@@ -9,7 +19,7 @@ Deadline 12/13 23:50. Category B (fully learned). Presentation 70% / reproducibi
 - **PSNR overlap check (EHVC RGB vs anchors):** the overlap covers 80–100% of the EHVC curve but only 27–36% of the anchor curve (EHVC spans 2.3–3.0 dB, anchors 7–11 dB).
   `bjontegaard` 1.3.0 (`~/venvs/bdcheck`, a separate venv) gives identical BD-rates but warns on all 6 (default min_overlap 75%).
   EHVC interpolates log q_scale between the 4 checkpoint anchors (q index 0–63 = anchor 0..3), so the range cannot widen without extrapolating q_scale (untrained; user decision, not done).
-- **README rewritten around EHVC** (raw data, BD-rate + overlap table, reset_interval improvement, reproduction steps; DCVC moved to a supplementary section). Committed locally as `807206a`; not pushed yet (pending the user's OK).
+- **README rewritten around EHVC** (raw data, BD-rate + overlap table, reset_interval improvement, reproduction steps; DCVC moved to a supplementary section). Committed as `807206a` and pushed.
 - **DCVC-FM Seq1 experiments (all in `~/dcvc/sweep_grid/TestSeq1/`, analysis script `~/dcvc/pareto_bd.py`):**
   - Seq1 bits: the I frame is about half of the total at low rates (P frames ≈ 0.002 bpp). FM/RT/UF intra models are within 3% of each other.
   - I/P q grid (q_p 14–50 × q_i offset 0–24): fixed-rule 4 points (nearest the HEVC PSNRs) +1.1% vs HEVC, whole Pareto front +4.7%; any 4-subset ranges −22% to +153%, so the earlier −0.21% depended on point choice.
@@ -36,7 +46,7 @@ Deadline 12/13 23:50. Category B (fully learned). Presentation 70% / reproducibi
 | TestSeq2 | +6.06% | +26.32% |
 | TestSeq3 | −23.90% | +9.02% |
 
-- Why it trails the paper: the paper uses RGB PSNR, while we score Y only; Mobcal and ParkRun are not in the paper's test sets; FourPeople (≈ Seq3) in the paper is +2.32% vs VTM, consistent with ours.
+- Why it trails the paper: the paper uses RGB PSNR, while we score Y only; Mobcal and ParkRun are not in the paper's test sets; the paper's HEVC Class E average (FourPeople ≈ Seq3, Johnny, KristenAndSara) is +2.32% vs VTM, also losing to VVC, consistent with ours.
 - In the released checkpoint, layer-wise q scale ≈ 1.0, so it is effectively inactive (a talking point). The default q_scale is the 4 trained anchors, so the teammate's q_scale hypothesis is wrong; their large BD numbers come from using the wrong PSNR fields.
 
 ## reset_interval ablation (done 2026-12-08)
@@ -93,12 +103,13 @@ User goal: any method, or an improved one, that "passes the TA threshold". Worki
 | Seq3 | N/A (no overlap) | −23.90 / +9.02 | −26.36 / +5.27 | −45.80 / −24.56 |
 - The teammate's table (YUV +1180 / −19 / +367, RGB +2767 / +151 / +1256) is wrong: extrapolation outside the overlap, the broken q3 point, and the wrong PSNR field / bitrate.
 
-## Open decision (asked, no answer yet)
-- Should the presentation's main result be DCVC-FM (passes vs HEVC on all three), with EHVC as the paper reproduction + analysis + ri64 improvement? That was my recommendation.
+## Decision (resolved 2026-12-08)
+- The main result is EHVC as reproduced, plus the analysis and the ri64 improvement. DCVC-FM is only a supplementary comparison (README supplementary section, slide appendix).
 
 ## Still to do
-- README for the reproduction zip: repo URL, commit 52a4c95, setup_ehvc.sh (numpy<2, `-DCMAKE_POLICY_VERSION_MINIMUM=3.5`, patch_test_py.py), why RGB mode, fps 50/50/60, kbps = bpp·1280·720·fps/1000.
-- Slides (9 min) and the individual report.
+- Individual report per member (`{studentID}_report.pdf`).
+- Package the submission as `23_final.zip` (slides, README, code).
+- Done: README for the reproduction (repo URL, commit 52a4c95, setup, RGB mode, fps, kbps formula); slides.
 
 ## Key scripts (this folder)
 setup_ehvc.sh, patch_test_py.py, yuv2png.py, run_ehvc_both_modes.sh, parse_ehvc.py, run_anchors_qp37.sh,
