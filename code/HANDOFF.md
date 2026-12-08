@@ -1,0 +1,89 @@
+# HANDOFF — EHVC final project (updated 2026-12-08)
+
+Deadline 12/13 23:50. Category B (fully learned). Presentation 70% / reproducibility 20% / report 10%.
+
+## Server
+- `ssh <server>` (lab server; address and account are in the local, git-ignored `code/server.local.md`), work dir `~/ehvc/`, code copy `~/ehvc/code/` (= this folder).
+- Python: `~/miniconda3/envs/ehvc/bin/python` (`conda` is not on PATH in a non-interactive ssh shell). numpy must be <2.
+- GPU0 is broken (ECC errors); use GPUs 1–3, shared with the teammate's dcvcrt jobs. SSH is flaky, so launch long jobs with `setsid nohup`.
+- **User constraint: keep results on the server; do not copy them back to local until the user asks.**
+
+## Done
+- EHVC in RGB mode (yuv→BT.601 PNG, then test.py `--yuv420 0`, Y-PSNR from psnr_y), 120 frames, q 0–3:
+  `~/ehvc/results_full/ehvc_rgb.csv`. The YUV mode (`--yuv420 1`) is buggy and 6–7 dB worse (checked with verify_modes.py).
+- Anchors: TA's QP22/27/32 plus our own QP37 encodes for all 6 (HM-18.0, VTM-24.0): `~/ehvc/final/anchors.csv`.
+- Final BD-rate (Y-PSNR, PCHIP), in `~/ehvc/final/bd_rate.md` and `RD_TestSeq*.png`:
+
+| Seq | vs HEVC | vs VVC |
+|---|---|---|
+| TestSeq1 | +130.81% | +298.76% |
+| TestSeq2 | +6.06% | +26.32% |
+| TestSeq3 | −23.90% | +9.02% |
+
+- Why it trails the paper: the paper uses RGB PSNR, while we score Y only; Mobcal and ParkRun are not in the paper's test sets; FourPeople (≈ Seq3) in the paper is +2.32% vs VTM, consistent with ours.
+- In the released checkpoint, layer-wise q scale ≈ 1.0, so it is effectively inactive (a talking point). The default q_scale is the 4 trained anchors, so the teammate's q_scale hypothesis is wrong; their large BD numbers come from using the wrong PSNR fields.
+
+## reset_interval ablation (done 2026-12-08)
+- Results: `~/ehvc/results_reset/ri{16,32,64,-1}/` (ehvc.csv, bd_rate.md, RD png). Comparison script: `results_reset/ri_cmp.py`.
+- BD-rate vs the default ri32: ri16 +23.5/+3.5/+8.0%; **ri64 −14.9/−1.9/−2.8%** (better on all three); ri-1 −17.6/−2.4/**+1.3%**.
+- Never resetting (ri-1) lets Seq3's quality drift (q0: 40.12 → 38.54 dB over 120 frames), and longer sequences would drift more. ri64 is the safest improvement.
+- With ri64 vs the anchors: Seq1 +91.43% / +226.58%, Seq2 +3.26% / +23.01%, Seq3 −26.36% / +5.27% (vs HEVC / vs VVC).
+- Caveat: this tunes a test-time hyperparameter, not a retrained model.
+
+## DCVC-FM alternative (merged from the DCVC session's handoff; details in `../dcvc_results/README.md`)
+User goal: any method, or an improved one, that "passes the TA threshold". Working interpretation (**not yet confirmed with the user**): negative BD-rate vs HEVC on all three sequences. The TA's slide example shows −20.9% vs HEVC and +9.5% vs VVC, so losing to VVC is tolerated.
+
+- Final (4 consecutive points, Y-PSNR, PCHIP), re-scored against the complete anchors in `~/ehvc/results_reset/dcvcfm_full/`:
+  vs HEVC −0.21 / −24.48 / −45.80%; vs VVC +47.96 / −9.20 / −24.56%.
+  Seq1's margin is tiny and depends on which 4 points are chosen.
+- Settings (encoder side only; weights and decoder unchanged): `--reset_interval 9999`, `--rate_gop_size 8`, `intra_period 9999`, real bitstream, fp32.
+  Seq1 uses `q_i = q_p + 8` with q_p 18/27/36/45; Seq2 uses q 27/36/45/54; Seq3 uses q 18/27/36/45.
+  test_helper decodes every bitstream and asserts decoded PSNR == encoder PSNR; all passed.
+- Candidates (8 points, default settings, vs HEVC / VVC):
+  - DCVC-RT: +85/+197, −1/+38, −37/−10
+  - DCVC-UF-LD (CVPR 2026): +130/+272, +11/+61, −35/−7
+  - DCVC-FM (stock): +28/+103, −20/+4, −42/−20
+  - Seq1 sweep: r32 +28%, r64 +7.4%, r9999 +2.9%, d8_r9999 +2.6%; gop 4 is worse (+20–27%); d16 +4.2%
+- Did not help:
+  - Periodic high-quality P frames (`--refresh_period`/`--refresh_dq`): +2.6–6%.
+  - Encoder-side latent optimization (`--tto_iters`): at λ×1, PSNR drops 2 dB; at ×4–25, no gain. Greedy per-frame refinement breaks temporal feature propagation.
+- Server: `~/dcvc/DCVC` = microsoft/DCVC @`cbdae87` (main = DCVC-UF; `DCVC-family/` holds RT and FM).
+  - DCVC-FM is patched with `patch_dcvc_fm.py` (idempotent): bitstream name now includes the P-frame q; new args `--refresh_period`, `--refresh_dq`, `--q_offsets_p`, `--tto_*`. Defaults behave like the original.
+  - Envs: `dcvcrt` (RT and FM; torch 2.6.0+cu124, numpy 1.26, scipy 1.13, cuda-nvcc 12.4 and CUDA dev headers from conda-forge) and `dcvcuf` (clone with UF's own extensions).
+  - Weights come from the HF third-party mirror `LittleYang0531/DCVC-family` (user approved). SHA-256 matches the mirror's records; loaded with `weights_only=True`.
+- Gotchas:
+  - DCVC-FM reads intra_period −1 as "every frame intra"; use 9999.
+  - `import torch` before importing the CUDA extension.
+  - Run `set +u` before `conda activate`.
+  - The FM CUDA build needs the libcusparse/cublas/cusolver/curand dev packages.
+- Local results: `../dcvc_results/` (final_dcvcfm.csv, anchors.csv, figs_final/, sweep1..3/ raw JSON).
+- Scripts (this folder): setup_dcvc_rt.sh, run_dcvc_{rt,fm,uf}.sh, patch_dcvc_fm.py, sweep_fm.sh (d/g/r sweep), sweep_fm2.sh (generic sweep, r9999 base), bd_from_json.py (`--pick4`).
+- DCVC to-do:
+  - Confirm the threshold with the user.
+  - Seq1 margin: try motion-latent or multi-frame (temporally aware) latent optimization.
+  - Packaging: README with repo URL + commit `cbdae87`, the patch, the weights source.
+  - `analyze_rd.py` legend still says EHVC/Selected; rename to DCVC-FM for final figures.
+
+## EHVC YUV mode (--yuv420 1), full 120 frames: `~/ehvc/results_full/ehvc_yuv.csv`, `results_reset/yuv_full/`
+- Seq1 28.1–29.2 dB and Seq3 32.9–34.5 dB: no PSNR overlap with the anchors, so BD-rate is undefined.
+- Seq2 q3 collapsed (P-frame bpp ≈ 0.0009, PSNR = 999.9 placeholder), so that point is invalid. This is the likely source of the teammate's "−19%".
+  With the 3 valid points: +175% vs HEVC / +256% vs VVC, but overlap is only 0.38 / 0.13 dB, so unreliable.
+
+## Combined comparison table (shown to the user 2026-12-08; vs HEVC / vs VVC)
+| Seq | EHVC YUV | EHVC RGB (ri32) | EHVC RGB ri64 | DCVC-FM |
+|---|---|---|---|---|
+| Seq1 | N/A (no overlap) | +130.81 / +298.76 | +91.43 / +226.58 | −0.21 / +47.96 |
+| Seq2 | invalid (q3 collapsed) | +6.06 / +26.32 | +3.26 / +23.01 | −24.48 / −9.20 |
+| Seq3 | N/A (no overlap) | −23.90 / +9.02 | −26.36 / +5.27 | −45.80 / −24.56 |
+- The teammate's table (YUV +1180 / −19 / +367, RGB +2767 / +151 / +1256) is wrong: extrapolation outside the overlap, the broken q3 point, and the wrong PSNR field / bitrate.
+
+## Open decision (asked, no answer yet)
+- Should the presentation's main result be DCVC-FM (passes vs HEVC on all three), with EHVC as the paper reproduction + analysis + ri64 improvement? That was my recommendation.
+
+## Still to do
+- README for the reproduction zip: repo URL, commit 52a4c95, setup_ehvc.sh (numpy<2, `-DCMAKE_POLICY_VERSION_MINIMUM=3.5`, patch_test_py.py), why RGB mode, fps 50/50/60, kbps = bpp·1280·720·fps/1000.
+- Slides (9 min) and the individual report.
+
+## Key scripts (this folder)
+setup_ehvc.sh, patch_test_py.py, yuv2png.py, run_ehvc_both_modes.sh, parse_ehvc.py, run_anchors_qp37.sh,
+collect_anchors.py, analyze_rd.py, verify_modes.py, run_reset_interval_ablation.sh.

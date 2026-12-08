@@ -1,0 +1,13 @@
+# large inputs / archives (GitHub 100 MB limit)
+*.yuv
+*.zip
+*.bin
+# copyrighted paper and course handout
+*.pdf
+# local-only server details
+*.local.md
+# misc
+__pycache__/
+*.pyc
+desktop.ini
+.dropbox
