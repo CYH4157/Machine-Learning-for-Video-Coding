@@ -1,0 +1,25 @@
+codec,seq,point,kbps,ypsnr,source
+HEVC,TestSeq1,QP37,275.64,29.9359,our encode
+HEVC,TestSeq1,QP32,553.3133,32.7632,TA reference
+HEVC,TestSeq1,QP27,1398.02,35.3244,TA reference
+HEVC,TestSeq1,QP22,8277.9933,37.7583,TA reference
+VVC,TestSeq1,QP37,231.2067,30.7071,our encode
+VVC,TestSeq1,QP32,443.4633,33.3904,TA reference
+VVC,TestSeq1,QP27,1013.0167,35.7422,TA reference
+VVC,TestSeq1,QP22,5773.18,37.9792,TA reference
+HEVC,TestSeq2,QP37,2518.5633,25.663,our encode
+HEVC,TestSeq2,QP32,6340.14,28.5799,TA reference
+HEVC,TestSeq2,QP27,15354.8367,32.0306,TA reference
+HEVC,TestSeq2,QP22,43439.5067,36.8678,TA reference
+VVC,TestSeq2,QP37,2302.2533,25.9134,our encode
+VVC,TestSeq2,QP32,5659.9,28.82,TA reference
+VVC,TestSeq2,QP27,13768.3867,32.3013,TA reference
+VVC,TestSeq2,QP22,39010.1733,37.1003,TA reference
+HEVC,TestSeq3,QP37,227.276,34.7736,our encode
+HEVC,TestSeq3,QP32,410.636,37.6367,TA reference
+HEVC,TestSeq3,QP27,786.68,40.2082,TA reference
+HEVC,TestSeq3,QP22,2000.472,42.5039,TA reference
+VVC,TestSeq3,QP37,193.624,35.6053,our encode
+VVC,TestSeq3,QP32,345.156,38.3378,TA reference
+VVC,TestSeq3,QP27,663.44,40.7146,TA reference
+VVC,TestSeq3,QP22,1609.792,42.7887,TA reference

@@ -87,6 +87,7 @@ EHVC 用 q index 0–63 時是在第 0 和第 3 個 q_scale 之間做對數內�
 README.md        本說明
 code/            所有腳本：環境建置、EHVC 執行與 patch、HM/VTM QP37 錨點、RD 圖與 BD-rate 分析
 FinalProject/    助教提供的 HM/VTM cfg 與腳本、參考 RD 資料、序列 metadata（YUV 太大，不在這裡）
+ehvc_results/    EHVC 的結果：主結果（final/、results_full/）與 reset_interval 消融（results_reset/），見 ehvc_results/README.md
 dcvc_results/    補充比較：DCVC 系列在同樣序列上的結果（不是我們選定的論文）
 ```
 
@@ -138,12 +139,18 @@ python ~/repo/code/analyze_rd.py --anchors anchors.csv --test ehvc_rgb.csv --out
 ```
 
 輸出：`figs_ehvc/RD_TestSeq{1,2,3}.png`（每支序列一張 RD 圖，含 EHVC、HEVC、VVC）、`figs_ehvc/bd_rate.csv` 與 `bd_rate.md`。
-結果應和上面的表格相同（EHVC 推論是確定性的）。
+結果應和上面的表格相同（EHVC 推論是確定性的）。我們跑出來的結果放在 `ehvc_results/`，不重跑 EHVC 也能直接重算 BD-rate：
+
+```bash
+python ~/repo/code/analyze_rd.py --anchors ~/repo/ehvc_results/final/anchors.csv \n    --test ~/repo/ehvc_results/results_full/ehvc_rgb.csv --out_dir figs_ehvc
+```
 
 ### 4. `reset_interval` 消融實驗（選用）
 
 ```bash
 bash ~/repo/code/run_reset_interval_ablation.sh ~/ehvc/results_full/png ~/ehvc/results_reset   # 16、64、-1，各用一張 GPU
+mkdir -p ~/ehvc/results_reset/ri32 && cp ehvc_rgb.csv ~/ehvc/results_reset/ri32/ehvc.csv     # 預設 32 就是第 3 步的結果
+python ~/repo/code/ri_cmp.py ~/ehvc   # 相對 ri32 的 BD-rate 與逐幀 PSNR 漂移；不帶參數則讀 repo 內的 ehvc_results/
 ```
 
 ### 5. 補充比較：DCVC 系列（選用）

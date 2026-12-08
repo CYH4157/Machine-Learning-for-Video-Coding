@@ -1,0 +1,7 @@
+seq,comparison,bd_rate,overlap_db,bjontegaard
+TestSeq1,EHVC vs. HEVC,+79.29%,3.18,
+TestSeq1,EHVC vs. VVC,+202.01%,3.18,
+TestSeq2,EHVC vs. HEVC,+2.13%,3.27,
+TestSeq2,EHVC vs. VVC,+21.68%,3.27,
+TestSeq3,EHVC vs. HEVC,-23.75%,3.20,
+TestSeq3,EHVC vs. VVC,+8.13%,3.36,
