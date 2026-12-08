@@ -2,6 +2,22 @@
 
 Deadline 12/13 23:50. Category B (fully learned). Presentation 70% / reproducibility 20% / report 10%.
 
+## Update 2026-12-08 (second session) — read this first
+- **Rules check (FinalProject.pdf p.7, 12, 15):** Category B means running *the selected paper's method* (EHVC) at 4 bitrates and comparing with HEVC/VVC.
+  There is no BD-rate threshold; the −20.9% / +9.5% on p.8 is only an example. So the main result is EHVC as reproduced; DCVC-FM is at most a supplementary comparison. The user agreed and stopped the DCVC-FM Seq1 push.
+- **Backup of all results before this session (read-only):** `~/results_backup_20261208_before_seq1/` (ehvc final/results_full/results_reset/anchors, dcvc sweep_fm/results_*, scripts). The user wants the original results kept.
+- **PSNR overlap check (EHVC RGB vs anchors):** the overlap covers 80–100% of the EHVC curve but only 27–36% of the anchor curve (EHVC spans 2.3–3.0 dB, anchors 7–11 dB).
+  `bjontegaard` 1.3.0 (`~/venvs/bdcheck`, a separate venv) gives identical BD-rates but warns on all 6 (default min_overlap 75%).
+  EHVC interpolates log q_scale between the 4 checkpoint anchors (q index 0–63 = anchor 0..3), so the range cannot widen without extrapolating q_scale (untrained; user decision, not done).
+- **README rewritten around EHVC** (raw data, BD-rate + overlap table, reset_interval improvement, reproduction steps; DCVC moved to a supplementary section). Committed locally as `807206a`; not pushed yet (pending the user's OK).
+- **DCVC-FM Seq1 experiments (all in `~/dcvc/sweep_grid/TestSeq1/`, analysis script `~/dcvc/pareto_bd.py`):**
+  - Seq1 bits: the I frame is about half of the total at low rates (P frames ≈ 0.002 bpp). FM/RT/UF intra models are within 3% of each other.
+  - I/P q grid (q_p 14–50 × q_i offset 0–24): fixed-rule 4 points (nearest the HEVC PSNRs) +1.1% vs HEVC, whole Pareto front +4.7%; any 4-subset ranges −22% to +153%, so the earlier −0.21% depended on point choice.
+  - Periodic intra (intra period 32/40/64, q_i = q_p + 8): much worse, +124% / +83% / +38% vs HEVC.
+  - DCVC-FM caps at about 36.5 dB on Seq1 (q 63) and every rate loses about 1 dB after frame 80.
+  - Conclusion: no robust Seq1 gain from encoder-side settings.
+- Gotcha: `pgrep -f <name>` over ssh matches the ssh command line itself; use `pgrep -f "[n]ame"`.
+
 ## Server
 - `ssh <server>` (lab server; address and account are in the local, git-ignored `code/server.local.md`), work dir `~/ehvc/`, code copy `~/ehvc/code/` (= this folder).
 - Python: `~/miniconda3/envs/ehvc/bin/python` (`conda` is not on PATH in a non-interactive ssh shell). numpy must be <2.
